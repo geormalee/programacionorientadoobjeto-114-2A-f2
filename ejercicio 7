@@ -1,0 +1,63 @@
+class Contacto:
+    def __init__(self, nombre, telefono, correo):
+        self.nombre = nombre
+        self.telefono = telefono
+        self.correo = correo
+
+    def mostrar(self):
+        print(f"Nombre: {self.nombre}, Teléfono: {self.telefono}, Correo: {self.correo}")
+
+
+class Agenda:
+    def __init__(self):
+        self.contactos = {}
+
+    def agregar_contacto(self, nombre, telefono, correo):
+        if nombre in self.contactos:
+            print(f" El contacto '{nombre}' ya existe.")
+        else:
+            self.contactos[nombre] = Contacto(nombre, telefono, correo)
+            print(f" Contacto '{nombre}' agregado a la agenda.")
+
+    def mostrar_agenda(self):
+        if self.contactos:
+            print(" Lista de contactos:")
+            for contacto in self.contactos.values():
+                contacto.mostrar()
+        else:
+            print("La agenda está vacía.")
+
+    def buscar_contacto(self, nombre):
+        if nombre in self.contactos:
+            print(f" Contacto encontrado:")
+            self.contactos[nombre].mostrar()
+        else:
+            print(f" No se encontró el contacto '{nombre}'.")
+
+    def eliminar_contacto(self, nombre):
+        if nombre in self.contactos:
+            del self.contactos[nombre]
+            print(f" Contacto '{nombre}' eliminado de la agenda.")
+        else:
+            print(f" No se puede eliminar. El contacto '{nombre}' no existe.")
+
+# Crear la agenda
+mi_agenda = Agenda()
+
+# Agregar contactos
+mi_agenda.agregar_contacto("Laura", "987654321", "laura@mail.com")
+mi_agenda.agregar_contacto("Pedro", "912345678", "pedro@mail.com")
+
+# Mostrar agenda completa
+mi_agenda.mostrar_agenda()
+
+# Buscar contacto
+mi_agenda.buscar_contacto("Laura")
+mi_agenda.buscar_contacto("Ana")  # No existe
+
+# Eliminar contacto
+mi_agenda.eliminar_contacto("Pedro")
+mi_agenda.eliminar_contacto("Carlos")  # No existe
+
+# Ver estado actualizado
+mi_agenda.mostrar_agenda()

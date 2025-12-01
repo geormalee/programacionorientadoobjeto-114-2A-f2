@@ -1,0 +1,45 @@
+class Item:
+    def __init__(self, nombre, precio, cantidad):
+        self.nombre = nombre
+        self.precio = precio
+        self.cantidad = cantidad
+
+    def subtotal(self):
+        return self.precio * self.cantidad
+
+    def mostrar(self):
+        print(f"Ítem: {self.nombre}, Precio: ${self.precio}, Cantidad: {self.cantidad}, Subtotal: ${self.subtotal()}")
+
+
+class Pedido:
+    def __init__(self):
+        self.items = []
+
+    def agregar_item(self, nombre, precio, cantidad):
+        nuevo_item = Item(nombre, precio, cantidad)
+        self.items.append(nuevo_item)
+        print(f"Ítem '{nombre}' agregado al pedido.")
+
+    def mostrar_items(self):
+        print(" Detalle del pedido:")
+        for item in self.items:
+            item.mostrar()
+
+    def calcular_total(self):
+        total = sum(item.subtotal() for item in self.items)
+        return total
+
+    def mostrar_total(self):
+        self.mostrar_items()
+        print(f" Total a pagar: ${self.calcular_total()}")
+
+# Crear un pedido
+mi_pedido = Pedido()
+
+# Agregar ítems
+mi_pedido.agregar_item("Pan", 1000, 2)
+mi_pedido.agregar_item("Leche", 1200, 1)
+mi_pedido.agregar_item("Huevos", 150, 12)
+
+# Mostrar detalle y total
+mi_pedido.mostrar_total()

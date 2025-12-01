@@ -1,0 +1,45 @@
+class Sensor:
+    def __init__(self, nombre):
+        self.nombre = nombre
+        self.mediciones = []
+
+    def registrar_medicion(self, valor):
+        self.mediciones.append(valor)
+        print(f"Medición registrada: {valor}")
+
+    def promedio(self):
+        if self.mediciones:
+            return sum(self.mediciones) / len(self.mediciones)
+        else:
+            return 0
+
+    def maximo(self):
+        if self.mediciones:
+            return max(self.mediciones)
+        else:
+            return None
+
+    def minimo(self):
+        if self.mediciones:
+            return min(self.mediciones)
+        else:
+            return None
+
+    def resumen(self):
+        print(f"Sensor: {self.nombre}")
+        print(f"Mediciones registradas: {self.mediciones}")
+        print(f"Promedio: {self.promedio()}")
+        print(f"Máximo: {self.maximo()}")
+        print(f"Mínimo: {self.minimo()}")
+        
+# Crear un sensor
+sensor_temperatura = Sensor("Sensor de Temperatura")
+
+# Registrar mediciones
+sensor_temperatura.registrar_medicion(22.5)
+sensor_temperatura.registrar_medicion(23.1)
+sensor_temperatura.registrar_medicion(21.8)
+sensor_temperatura.registrar_medicion(24.0)
+
+# Mostrar resumen
+sensor_temperatura.resumen()

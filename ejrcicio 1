@@ -1,0 +1,75 @@
+class Libro:
+    def __init__(self, titulo, autor, copias):
+        self.titulo = titulo
+        self.autor = autor
+        self.copias = copias
+
+    def prestar(self):
+        if self.copias > 0:
+            self.copias -= 1
+            print(f"Se ha prestado el libro '{self.titulo}'.")
+        else:
+            print(f"No hay copias disponibles de '{self.titulo}'.")
+
+    def devolver(self):
+        self.copias += 1
+        print(f"Se ha devuelto el libro '{self.titulo}'.")
+
+    def estado(self):
+        print(f"Título: {self.titulo}, Autor: {self.autor}, Copias disponibles: {self.copias}")
+
+
+class Biblioteca:
+    def __init__(self):
+        self.catalogo = {}
+
+    def registrar_libro(self, titulo, autor, copias):
+        self.catalogo[titulo] = Libro(titulo, autor, copias)
+        print(f"Libro '{titulo}' registrado con éxito.")
+
+    def mostrar_catalogo(self):
+        print("📚 Catálogo de la biblioteca:")
+        for libro in self.catalogo.values():
+            libro.estado()
+
+    def buscar_libro(self, titulo):
+        if titulo in self.catalogo:
+            self.catalogo[titulo].estado()
+        else:
+            print(f"El libro '{titulo}' no está en la biblioteca.")
+
+    def prestar_libro(self, titulo):
+        if titulo in self.catalogo:
+            self.catalogo[titulo].prestar()
+        else:
+            print(f"El libro '{titulo}' no está registrado.")
+
+    def devolver_libro(self, titulo):
+        if titulo in self.catalogo:
+            self.catalogo[titulo].devolver()
+        else:
+            print(f"El libro '{titulo}' no está registrado.")
+
+# Crear la biblioteca
+mi_biblioteca = Biblioteca()
+
+# Registrar libros
+mi_biblioteca.registrar_libro("Cien años de soledad", "Gabriel García Márquez", 3)
+mi_biblioteca.registrar_libro("El Principito", "Antoine de Saint-Exupéry", 2)
+
+# Mostrar catálogo completo
+mi_biblioteca.mostrar_catalogo()
+
+# Buscar un libro específico
+mi_biblioteca.buscar_libro("El Principito")
+
+# Prestar un libro
+mi_biblioteca.prestar_libro("El Principito")
+mi_biblioteca.prestar_libro("El Principito")
+mi_biblioteca.prestar_libro("El Principito")  # Ya no hay copias
+
+# Devolver un libro
+mi_biblioteca.devolver_libro("El Principito")
+
+# Ver estado actualizado del libro
+mi_biblioteca.buscar_libro("El Principito")

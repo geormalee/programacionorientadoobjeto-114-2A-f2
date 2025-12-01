@@ -1,0 +1,47 @@
+class Usuario:
+    def __init__(self, nombre_usuario, contrasena):
+        self.nombre_usuario = nombre_usuario
+        self.contrasena = contrasena
+
+
+class SistemaAutenticacion:
+    def __init__(self):
+        self.usuarios = {}
+
+    def registrar_usuario(self, nombre_usuario, contrasena):
+        if nombre_usuario in self.usuarios:
+            print(f" El nombre de usuario '{nombre_usuario}' ya está registrado.")
+        else:
+            self.usuarios[nombre_usuario] = Usuario(nombre_usuario, contrasena)
+            print(f" Usuario '{nombre_usuario}' registrado con éxito.")
+
+    def iniciar_sesion(self, nombre_usuario, contrasena):
+        if nombre_usuario not in self.usuarios:
+            print(f" El usuario '{nombre_usuario}' no está registrado.")
+        elif self.usuarios[nombre_usuario].contrasena != contrasena:
+            print(f" Contraseña incorrecta para el usuario '{nombre_usuario}'.")
+        else:
+            print(f" Acceso autorizado. ¡Bienvenido, {nombre_usuario}!")
+
+    def consultar_usuario(self, nombre_usuario):
+        if nombre_usuario in self.usuarios:
+            print(f" El usuario '{nombre_usuario}' está registrado.")
+        else:
+            print(f" El usuario '{nombre_usuario}' no está registrado.")
+            
+# Crear el sistema
+sistema = SistemaAutenticacion()
+
+# Registrar usuarios
+sistema.registrar_usuario("juan123", "clave123")
+sistema.registrar_usuario("ana456", "segura456")
+sistema.registrar_usuario("juan123", "otraClave")  # Ya existe
+
+# Consultar usuarios
+sistema.consultar_usuario("ana456")
+sistema.consultar_usuario("pedro789")  # No existe
+
+# Intentar iniciar sesión
+sistema.iniciar_sesion("juan123", "clave123")  # Correcto
+sistema.iniciar_sesion("juan123", "malaclave")  # Incorrecta
+sistema.iniciar_sesion("pedro789", "clave789")  # No existe

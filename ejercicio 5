@@ -1,0 +1,62 @@
+class Pelicula:
+    def __init__(self, titulo, genero, anio):
+        self.titulo = titulo
+        self.genero = genero
+        self.anio = anio
+
+    def mostrar(self):
+        print(f"Título: {self.titulo}, Género: {self.genero}, Año: {self.anio}")
+
+
+class Catalogo:
+    def __init__(self):
+        self.peliculas = []
+
+    def registrar_pelicula(self, titulo, genero, anio):
+        nueva = Pelicula(titulo, genero, anio)
+        self.peliculas.append(nueva)
+        print(f"Película '{titulo}' registrada en el catálogo.")
+
+    def mostrar_catalogo(self):
+        if self.peliculas:
+            print(" Catálogo de películas:")
+            for peli in self.peliculas:
+                peli.mostrar()
+        else:
+            print("El catálogo está vacío.")
+
+    def buscar_por_titulo(self, titulo):
+        encontrados = [p for p in self.peliculas if p.titulo.lower() == titulo.lower()]
+        if encontrados:
+            print(" Película encontrada:")
+            encontrados[0].mostrar()
+        else:
+            print(f"No se encontró ninguna película con el título '{titulo}'.")
+
+    def filtrar_por_genero(self, genero):
+        filtradas = [p for p in self.peliculas if p.genero.lower() == genero.lower()]
+        if filtradas:
+            print(f"Películas del género '{genero}':")
+            for peli in filtradas:
+                peli.mostrar()
+        else:
+            print(f"No hay películas registradas del género '{genero}'.")
+            
+# Crear catálogo
+mi_catalogo = Catalogo()
+
+# Registrar películas
+mi_catalogo.registrar_pelicula("Titanic", "Romance", 1997)
+mi_catalogo.registrar_pelicula("Avengers", "Acción", 2012)
+mi_catalogo.registrar_pelicula("Coco", "Animación", 2017)
+
+# Mostrar catálogo completo
+mi_catalogo.mostrar_catalogo()
+
+# Buscar por título
+mi_catalogo.buscar_por_titulo("Titanic")
+mi_catalogo.buscar_por_titulo("Matrix")  # No existe
+
+# Filtrar por género
+mi_catalogo.filtrar_por_genero("Acción")
+mi_catalogo.filtrar_por_genero("Terror")  # No hay
